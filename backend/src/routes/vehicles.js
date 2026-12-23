@@ -20,6 +20,8 @@ function validateVehiclePayload(body) {
   const model = body?.model?.trim();
   const year = Number(body?.year);
   const status = body?.status?.trim() || "Available";
+  const rawImageUrl = typeof body?.imageUrl === "string" ? body.imageUrl.trim() : "";
+  const imageUrl = rawImageUrl || null;
 
   if (!vin || !registrationNumber || !make || !model || !body?.year) {
     return { error: "VIN, registration number, make, model, and year are required." };
@@ -31,9 +33,15 @@ function validateVehiclePayload(body) {
   if (!VALID_STATUSES.includes(status)) {
     return { error: `Status must be one of: ${VALID_STATUSES.join(", ")}.` };
   }
+  if (
+    imageUrl &&
+    !/^(https?:\/\/|data:image\/(png|jpeg|jpg|webp|gif);base64,)/i.test(imageUrl)
+  ) {
+    return { error: "Image must be a valid http(s) URL or uploaded image." };
+  }
 
   return {
-    data: { vin, registrationNumber, make, model, year, status },
+    data: { vin, registrationNumber, make, model, year, status, imageUrl },
   };
 }
 

@@ -25,6 +25,7 @@ model Vehicle {
   model              String
   year               Int
   status             String    @default("Available")
+  imageUrl           String?
   isDeleted          Boolean   @default(false)
   deletedAt          DateTime?
   createdById        Int

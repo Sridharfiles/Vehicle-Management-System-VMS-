@@ -286,12 +286,19 @@ export default function DashboardPage() {
         {/* Vehicle List */}
         <section className="mt-5">
           {loading ? (
-            <div className="space-y-3">
-              {[1, 2, 3].map((item) => (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[1, 2, 3, 4, 5, 6].map((item) => (
                 <div
                   key={item}
-                  className="h-20 animate-pulse rounded-2xl border border-teal-100/80 bg-white p-4 shadow-card"
-                />
+                  className="overflow-hidden rounded-2xl border border-teal-100/80 bg-white shadow-card"
+                >
+                  <div className="h-44 animate-pulse bg-slate-100" />
+                  <div className="space-y-3 p-4">
+                    <div className="h-5 w-2/3 animate-pulse rounded bg-slate-100" />
+                    <div className="h-4 w-1/3 animate-pulse rounded bg-slate-100" />
+                    <div className="h-12 animate-pulse rounded-xl bg-slate-50" />
+                  </div>
+                </div>
               ))}
             </div>
           ) : vehicles.length === 0 ? (
@@ -315,95 +322,58 @@ export default function DashboardPage() {
               )}
             </div>
           ) : (
-            <>
-              {/* Desktop Table (lg+) */}
-              <div className="hidden overflow-hidden rounded-2xl border border-teal-100/90 bg-white/95 shadow-card lg:block">
-                <table className="min-w-full divide-y divide-teal-100">
-                  <thead className="bg-gradient-to-r from-cyan-50/70 via-teal-50/60 to-emerald-50/70">
-                    <tr>
-                      <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-teal-900/75">
-                        VIN
-                      </th>
-                      <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-teal-900/75">
-                        Registration
-                      </th>
-                      <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-teal-900/75">
-                        Vehicle
-                      </th>
-                      <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-teal-900/75">
-                        Year
-                      </th>
-                      <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-teal-900/75">
-                        Status
-                      </th>
-                      <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wider text-teal-900/75">
-                        Actions
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 bg-white">
-                    {vehicles.map((vehicle) => (
-                      <tr key={vehicle.id} className="transition hover:bg-teal-50/40">
-                        <td className="whitespace-nowrap px-5 py-4">
-                          <span className="rounded-md bg-teal-50/80 px-2 py-1 font-mono text-xs text-teal-900 ring-1 ring-teal-200/60">
-                            {vehicle.vin}
-                          </span>
-                        </td>
-                        <td className="whitespace-nowrap px-5 py-4 text-sm font-semibold text-slate-900">
-                          {vehicle.registrationNumber}
-                        </td>
-                        <td className="whitespace-nowrap px-5 py-4 text-sm font-medium text-slate-700">
-                          {vehicle.make} {vehicle.model}
-                        </td>
-                        <td className="whitespace-nowrap px-5 py-4 text-sm text-slate-600">
-                          {vehicle.year}
-                        </td>
-                        <td className="whitespace-nowrap px-5 py-4">
-                          <StatusBadge status={vehicle.status} />
-                        </td>
-                        <td className="whitespace-nowrap px-5 py-4 text-right text-sm font-medium">
-                          <button
-                            type="button"
-                            onClick={() => openEditModal(vehicle)}
-                            className="mr-2 rounded-lg px-2.5 py-1 text-teal-700 transition hover:bg-teal-50 hover:text-teal-900"
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {vehicles.map((vehicle) => (
+                <article
+                  key={vehicle.id}
+                  className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-teal-100/90 bg-white/95 shadow-card transition hover:-translate-y-0.5 hover:shadow-md"
+                >
+                  <div>
+                    {/* Vehicle Image Header */}
+                    <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-cyan-50 via-teal-50 to-emerald-50">
+                      {vehicle.imageUrl ? (
+                        <img
+                          src={vehicle.imageUrl}
+                          alt={`${vehicle.year} ${vehicle.make} ${vehicle.model}`}
+                          className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-teal-700/45">
+                          <svg
+                            className="h-11 w-11"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
                           >
-                            Edit
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setDeletingVehicle(vehicle)}
-                            className="rounded-lg px-2.5 py-1 text-red-600 transition hover:bg-red-50 hover:text-red-800"
-                          >
-                            Delete
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
+                            <circle cx="7" cy="17" r="2" />
+                            <path d="M9 17h6" />
+                            <circle cx="17" cy="17" r="2" />
+                          </svg>
+                          <span className="text-xs font-medium">No Vehicle Photo</span>
+                        </div>
+                      )}
 
-              {/* Mobile & Tablet Cards (<lg) */}
-              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:hidden">
-                {vehicles.map((vehicle) => (
-                  <div
-                    key={vehicle.id}
-                    className="flex flex-col justify-between rounded-2xl border border-teal-100/90 bg-white/95 p-4 shadow-card"
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <p className="break-words font-display text-base font-semibold text-slate-900">
-                            {vehicle.year} {vehicle.make} {vehicle.model}
-                          </p>
-                          <p className="mt-0.5 break-words text-sm font-medium text-teal-800">
-                            {vehicle.registrationNumber}
-                          </p>
-                        </div>
-                        <div className="shrink-0">
-                          <StatusBadge status={vehicle.status} />
-                        </div>
+                      <div className="absolute right-3 top-3">
+                        <StatusBadge status={vehicle.status} />
                       </div>
+                      <span className="absolute bottom-3 left-3 rounded-lg bg-slate-900/75 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                        {vehicle.year}
+                      </span>
+                    </div>
+
+                    {/* Vehicle Details */}
+                    <div className="p-4">
+                      <h3 className="break-words font-display text-lg font-semibold leading-snug text-slate-900">
+                        {vehicle.make} {vehicle.model}
+                      </h3>
+                      <p className="mt-1 inline-flex items-center rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800 ring-1 ring-teal-200/70">
+                        {vehicle.registrationNumber}
+                      </p>
 
                       <div className="mt-3 rounded-xl border border-teal-100/80 bg-teal-50/40 px-3 py-2">
                         <p className="text-[11px] font-medium uppercase tracking-wider text-teal-700/70">
@@ -414,27 +384,28 @@ export default function DashboardPage() {
                         </p>
                       </div>
                     </div>
-
-                    <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-slate-100 pt-3">
-                      <button
-                        type="button"
-                        onClick={() => openEditModal(vehicle)}
-                        className="min-h-[44px] rounded-xl border border-teal-200 bg-teal-50/50 px-3 py-2 text-xs font-semibold text-teal-800 transition hover:bg-teal-100/70"
-                      >
-                        Edit
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setDeletingVehicle(vehicle)}
-                        className="min-h-[44px] rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-100"
-                      >
-                        Delete
-                      </button>
-                    </div>
                   </div>
-                ))}
-              </div>
-            </>
+
+                  {/* Card Actions */}
+                  <div className="grid grid-cols-2 gap-2.5 border-t border-slate-100 px-4 py-3">
+                    <button
+                      type="button"
+                      onClick={() => openEditModal(vehicle)}
+                      className="min-h-[42px] rounded-xl border border-teal-200 bg-teal-50/50 px-3 py-2 text-xs font-semibold text-teal-800 transition hover:bg-teal-100/70"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDeletingVehicle(vehicle)}
+                      className="min-h-[42px] rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-100"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
           )}
         </section>
       </main>
